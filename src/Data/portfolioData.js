@@ -152,7 +152,7 @@ export const projects = [
     technologies: ['JavaScript', 'React', 'Vite', 'TanStack Query', 'Zustand', 'Tailwind CSS', 'Node.js', 'Express', 'MySQL', 'Sequelize', 'Redis', 'Swagger / OpenAPI'],
     tags: ['React', 'Node.js', 'MySQL', 'Redis'],
     role: 'Frontend & backend development',
-    links: [{ label: 'Frontend source', url: repo('Warehouse-Management-ERP-System') }, { label: 'Backend source', url: repo('Warehouse-Management-ERP-Server-Site') }],
+    links: [{ label: 'Live website', url: 'https://printernoble.com/ERP' }, { label: 'Frontend source', url: repo('Warehouse-Management-ERP-System') }, { label: 'Backend source', url: repo('Warehouse-Management-ERP-Server-Site') }],
     gallery: [
       { src: warehouseOverview, width: 1920, height: 911, caption: "Inventory and order dashboard with stock indicators and operational charts.", group: "Workspace" },
       { src: warehouseProducts, width: 1920, height: 911, caption: "Product catalog with merchant SKUs, warehouse assignments and inventory availability.", group: "Products & SKUs" },
@@ -351,7 +351,7 @@ export const projects = [
   "i18next"
 ],
     tags: ['JavaScript', 'React', 'Vite'], role: 'Frontend development',
-    links: [{ label: 'View source', url: repo('THT-ERP-Management-System') }],
+    links: [{ label: 'Live website', url: 'https://grozziie.zjweiting.com/' }, { label: 'View source', url: repo('THT-ERP-Management-System') }],
     gallery: [
       { src: thtHub, width: 1905, height: 904, caption: "The shared company dashboard opens all six main business modules.", group: "Company hub" },
       { src: customerAdmin, width: 1888, height: 896, caption: "Customer Management: administration dashboard and support-service navigation.", group: "Customer management" },

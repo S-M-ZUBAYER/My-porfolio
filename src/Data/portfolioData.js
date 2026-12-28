@@ -720,7 +720,7 @@ export const projects = [
   }
 ],
     technologies: ['React', 'Node.js', 'Express', 'MySQL', 'JWT', 'OpenAI API'], tags: ['React', 'Node.js', 'OpenAI API'], role: 'Full-stack development',
-    links: [{ label: 'Live website', url: 'https://grozziie.zjweiting.com/' }],
+    links: [{ label: 'Live website', url: 'https://grozziie.zjweiting.com/customer-management-system' }, { label: 'View source', url: 'https://github.com/S-M-ZUBAYER/THT-ERP-Management-System/tree/main/src/apps/CustomerManagementSystem' }],
     gallery: [
       { src: customerAdmin, width: 1888, height: 896, caption: "Administration overview with registration and login summaries and device-type reporting.", group: "Administration & reporting" },
       { src: customerAgent, width: 1888, height: 896, caption: "Agent communication workspace shown without an active customer conversation.", group: "Support workspace" },

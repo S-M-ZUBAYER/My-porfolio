@@ -2,8 +2,6 @@
 
 import img1 from "../assets/Export Import Systme/Login.png";
 import img2 from "../assets/Export Import Systme/Registration.png";
-import img3 from "../assets/Export Import Systme/HomePage.jpg";
-import img4 from "../assets/Export Import Systme/CardHomePage.jpg";
 import img5 from "../assets/Export Import Systme/addProduct.jpg";
 import img6 from "../assets/Export Import Systme/AddBrand.jpg";
 import img7 from "../assets/Export Import Systme/Transport way.jpg";

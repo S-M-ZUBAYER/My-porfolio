@@ -1,107 +1,29 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import About from "./components/HomePage/About";
-import Blog from "./components/BlogPage/Blog";
-import Contact from "./components/HomePage/Contact";
-import CricketLover from "./components/detailsPages/CricketLover";
-import Experience from "./components/HomePage/Experience";
-import Home from "./components/HomePage/Home";
-import HomePage from "./components/HomePage/HomePage";
-import Main from "./components/SharedPage/Main";
-import NavBar from "./components/SharedPage/NavBar";
-import Portfolio from "./components/HomePage/Portfolio";
-import SocialLinks from "./components/SharedPage/SocialLinks";
-import THT_Space from "./components/detailsPages/THT-Space";
-import SchoolManagement from "./components/detailsPages/SchoolManagement";
-import GrozzieeApp from "./components/detailsPages/GrozzieeApp";
-import GrozziieOnlinePrinter from "./components/detailsPages/GrozziieOnlinePrinter";
-import AfterSalesManagement from "./components/detailsPages/AfterSalesManagement";
-import ExportImportSystem from "./components/detailsPages/ExportImportSystem";
-import WowoMartManagement from "./components/detailsPages/WowoMartManagement";
-import TaskManagementSystem from "./components/detailsPages/TaskManagementSystem";
-import FaceAttendanceManagementSystem from "./components/detailsPages/FaceAttendanceManagementSystem";
+import React from 'react';
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import Main from './components/SharedPage/Main';
+import HomePage from './components/HomePage/HomePage';
+import ProjectDetail from './components/portfolio/ProjectDetail';
+import Blog from './components/BlogPage/Blog';
+import CricketLover from './components/detailsPages/CricketLover';
+import SchoolManagement from './components/detailsPages/SchoolManagement';
+import ExportImportSystem from './components/detailsPages/ExportImportSystem';
+import AfterSalesManagement from './components/detailsPages/AfterSalesManagement';
+import { projects } from './Data/portfolioData';
 
-function App() {
-  const routes = createBrowserRouter([
-    {
-      path: '/',
-      element: <Main></Main>,
-      children: [
-        {
-          path: '/',
-          element: <HomePage></HomePage>
-        }
-        ,
-        {
-          path: '/blog',
-          element: <Blog></Blog>
-        },
-        {
-          path: '/about',
-          element: <About></About>
-        },
-        {
-          path: '/cricketLover',
-          element: <CricketLover></CricketLover>
-        },
-        {
-          path: '/Customer_Management_System',
-          element: <THT_Space></THT_Space>
-        },
-        {
-          path: '/GrozzieeApp',
-          element: <GrozzieeApp></GrozzieeApp>
-        },
-        {
-          path: '/School_Management_System',
-          element: <SchoolManagement></SchoolManagement>
-        },
-        {
-          path: '/Export_Import_Management_system',
-          element: <ExportImportSystem></ExportImportSystem>
-        },
-        {
-          path: '/grozziie_online_Printing',
-          element: <GrozziieOnlinePrinter></GrozziieOnlinePrinter>
-        },
-        {
-          path: '/AfterSales_Management_System',
-          element: <AfterSalesManagement></AfterSalesManagement>
-        },
-        {
-          path: '/WowoMart_Management_System',
-          element: <WowoMartManagement></WowoMartManagement>
-        },
-        {
-          path: '/Task_Management_System',
-          element: <TaskManagementSystem></TaskManagementSystem>
-        },
-        {
-          path: '/Face_Attendance_Management_System',
-          element: <FaceAttendanceManagementSystem></FaceAttendanceManagementSystem>
-        },
-      ]
-    }
-
-  ])
-  return (
-
-    <div>
-      <RouterProvider router={routes}>
-      </RouterProvider>
-      {/* <NavBar />
-
-      <Home />
-
-      <About />
-      <Portfolio />
-      <Experience />
-      <Contact />
-      <SocialLinks /> */}
-
-    </div>
-
-
-  );
+const routes = createBrowserRouter([{ path: '/', element: <Main />, children: [
+  { index: true, element: <HomePage /> },
+  { path: 'projects/:slug', element: <ProjectDetail /> },
+  { path: 'about', element: <Navigate to="/#about" replace /> },
+  ...projects.flatMap((project) => project.legacyPaths.map((path) => ({ path: path.slice(1), element: <ProjectDetail slug={project.slug} /> }))),
+  // Keep existing links while the homepage highlights current work.
+  { path: 'blog', element: <Blog /> },
+  { path: 'cricketLover', element: <CricketLover /> },
+  { path: 'School_Management_System', element: <SchoolManagement /> },
+  { path: 'Export_Import_Management_system', element: <ExportImportSystem /> },
+  { path: 'AfterSales_Management_System', element: <AfterSalesManagement /> },
+  { path: '*', element: <ProjectDetail slug="not-found" /> },
+] }]);
+export default function App() {
+  return <MotionConfig reducedMotion="user"><RouterProvider router={routes} /></MotionConfig>;
 }
-
-export default App;

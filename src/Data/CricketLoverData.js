@@ -7,7 +7,6 @@ import img4 from "../assets/CricketLover/productCategory.jpg";
 import img5 from "../assets/CricketLover/login.jpg";
 import img6 from "../assets/CricketLover/footer.jpg";
 import img7 from "../assets/CricketLover/contact.png";
-import img8 from "../assets/CricketLover/blog.jpg";
 
 import img9 from "../assets/CricketLover/dashboard/AllUser.jpg";
 import img10 from "../assets/CricketLover/dashboard/allBuyer.jpg";
